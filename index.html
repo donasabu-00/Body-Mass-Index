@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beautiful BMI Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(15px);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        width: 350px;
+        text-align: center;
+        color: #fff;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .input-group {
+        margin-bottom: 20px;
+        text-align: left;
+    }
+
+    label {
+        font-size: 14px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        margin-top: 5px;
+        outline: none;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border-radius: 30px;
+        border: none;
+        background: #fff;
+        color: #764ba2;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s ease;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #764ba2;
+        color: #fff;
+        transform: scale(1.05);
+    }
+
+    .result {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: 500;
+        min-height: 40px;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .category {
+        font-weight: 600;
+        margin-top: 10px;
+    }
+
+    .footer {
+        margin-top: 20px;
+        font-size: 12px;
+        opacity: 0.8;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>BMI Calculator</h1>
+
+    <div class="input-group">
+        <label>Weight (kg)</label>
+        <input type="number" id="weight" placeholder="Enter your weight">
+    </div>
+
+    <div class="input-group">
+        <label>Height (cm)</label>
+        <input type="number" id="height" placeholder="Enter your height">
+    </div>
+
+    <button onclick="calculateBMI()">Calculate BMI</button>
+
+    <div class="result" id="result"></div>
+    <div class="category" id="category"></div>
+
+    <div class="footer">
+        Designed with ❤️ | Stay Healthy
+    </div>
+</div>
+
+<script>
+function calculateBMI() {
+    let weight = document.getElementById("weight").value;
+    let height = document.getElementById("height").value;
+
+    if(weight === "" || height === "") {
+        document.getElementById("result").innerHTML = "Please enter both values!";
+        document.getElementById("category").innerHTML = "";
+        return;
+    }
+
+    height = height / 100; 
+    let bmi = (weight / (height * height)).toFixed(2);
+
+    document.getElementById("result").innerHTML = "Your BMI is " + bmi;
+
+    let categoryText = "";
+    let color = "";
+
+    if(bmi < 18.5) {
+        categoryText = "Underweight";
+        color = "#00c9ff";
+    } else if(bmi >= 18.5 && bmi < 24.9) {
+        categoryText = "Normal Weight";
+        color = "#00e676";
+    } else if(bmi >= 25 && bmi < 29.9) {
+        categoryText = "Overweight";
+        color = "#ffb300";
+    } else {
+        categoryText = "Obese";
+        color = "#ff5252";
+    }
+
+    let categoryElement = document.getElementById("category");
+    categoryElement.innerHTML = categoryText;
+    categoryElement.style.color = color;
+}
+</script>
+
+</body>
+</html>
